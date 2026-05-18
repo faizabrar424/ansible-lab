@@ -1,0 +1,12 @@
+# Private keys
+*.pem
+id_ed25519
+id_rsa
+
+# Vault password file
+.vault_pass
+
+# OS files
+.DS_Store
+
+docker/authorized_keys
