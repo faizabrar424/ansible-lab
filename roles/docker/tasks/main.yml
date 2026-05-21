@@ -1,0 +1,26 @@
+---
+- name: Install curl
+  apt:
+    name: curl
+    state: present
+
+- name: Install docker
+  shell: curl -fsSL https://get.docker.com | sh
+  args:
+    creates: /usr/bin/docker
+
+- name: Start docker daemon manually
+  shell: |
+    if ! docker info > /dev/null 2>&1; then
+      nohup dockerd > /var/log/dockerd.log 2>&1 &
+    fi
+
+- name: Wait for docker to be ready
+  wait_for:
+    path: /var/run/docker.sock
+    timeout: 30
+
+- name: Install docker compose plugin
+  apt:
+    name: docker-compose-plugin
+    state: present

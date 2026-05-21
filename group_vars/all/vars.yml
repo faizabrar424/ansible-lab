@@ -1,0 +1,7 @@
+app_host: localhost
+app_port: 3000
+
+db_uri: mongodb://mongodb:27017
+db_name: digicode_blog
+db_timezone: Asia/Jakarta
+base_url: http://blog-app:3000

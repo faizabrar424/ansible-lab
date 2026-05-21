@@ -1,0 +1,40 @@
+---
+- name: Create deploy directory
+  file:
+    path: /opt/blog-app
+    state: directory
+
+- name: Copy docker-compose.yml
+  copy:
+    src: docker-compose.yml
+    dest: /opt/blog-app/docker-compose.yml
+
+- name: Pull latest images
+  shell: docker compose pull
+  args:
+    chdir: /opt/blog-app
+
+- name: Copy env file
+  template:
+    src: env.docker.j2
+    dest: /opt/blog-app/.env.docker
+
+- name: Run docker compose up
+  shell: docker compose up -d
+  args:
+    chdir: /opt/blog-app
+
+- name: Create monitoring directory
+  file:
+    path: /opt/monitoring
+    state: directory
+
+- name: Copy docker-compose.monitor.yml
+  copy:
+    src: docker-compose.monitor.yml
+    dest: /opt/monitoring/docker-compose.monitor.yml
+
+- name: Run node-exporter
+  shell: docker compose -f docker-compose.monitor.yml up -d
+  args:
+    chdir: /opt/monitoring
