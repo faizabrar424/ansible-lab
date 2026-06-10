@@ -10,11 +10,7 @@ services:
     security_opt:
       - no-new-privileges:true
     volumes:
-      - '/proc:/host/proc:ro'
-      - '/sys:/host/sys:ro'
       - '/:/rootfs:ro'
     command:
-      - '--path.rootfs=/rootfs'
-      - '--path.procfs=/host/proc'
-      - '--path.sysfs=/host/sys'
-      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)'
+      - '--path.rootfs=/host'
+      - '--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|var/lib/docker/.+)($|/)'

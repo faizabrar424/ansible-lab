@@ -1,13 +1,40 @@
 ---
-- name: Install curl
+- name: Install dependencies
   apt:
-    name: curl
+    name:
+      - curl
+      - ca-certificates
+      - gnupg
     state: present
+    update_cache: yes
 
-- name: Install docker
-  shell: curl -fsSL https://get.docker.com | sh
-  args:
-    creates: /usr/bin/docker
+- name: Create Docker GPG key directory
+  file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: '0755'
+
+- name: Download Docker GPG key
+  get_url:
+    url: https://download.docker.com/linux/ubuntu/gpg
+    dest: /etc/apt/keyrings/docker.asc
+    mode: '0644'
+
+- name: Add Docker apt repository
+  apt_repository:
+    repo: "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+    state: present
+    filename: docker
+
+- name: Install Docker
+  apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-compose-plugin
+    state: present
+    update_cache: yes
 
 - name: Start docker daemon manually
   shell: |
@@ -19,8 +46,3 @@
   wait_for:
     path: /var/run/docker.sock
     timeout: 30
-
-- name: Install docker compose plugin
-  apt:
-    name: docker-compose-plugin
-    state: present

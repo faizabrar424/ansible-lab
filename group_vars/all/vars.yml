@@ -1,7 +1,12 @@
-app_host: localhost
-app_port: 3000
-
-db_uri: mongodb://mongodb:27017
+# Mongoloquent
+db_uri: 'mongodb://{{ vault_mongo_user }}:{{ vault_mongo_pass }}@mongodb:27017/?authSource=admin'
 db_name: digicode_blog
 db_timezone: Asia/Jakarta
+
+# App
 base_url: http://blog-app:3000
+
+# nginx
+app_host: localhost
+#app_host: blog-app
+app_port: 3000

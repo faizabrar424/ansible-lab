@@ -4,6 +4,6 @@
   become: yes
 
   roles:
-    - nginx
     - docker
+    - nginx
     - deploy

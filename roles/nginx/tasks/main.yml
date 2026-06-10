@@ -3,12 +3,12 @@
   apt:
     name: nginx
     state: present
+    update_cache: true
 
-- name: Start & enable nginx
-  service:
-    name: nginx
-    state: started
-    enabled: yes
+- name: Remove default nginx config
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
 
 - name: Copy nginx config
   template:
@@ -22,7 +22,8 @@
     dest: /etc/nginx/sites-enabled/reverse-proxy.conf
     state: link
 
-- name: Remove default nginx config
-  file:
-    path: /etc/nginx/sites-enabled/default
-    state: absent
+- name: Start & enable nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes
